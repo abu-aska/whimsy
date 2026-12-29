@@ -1,0 +1,12 @@
+{
+  "name": "whimsy",
+  "version": "0.1.0",
+  "description": "A tiny generative garden that grows in your browser.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "node --test"
+  }
+}
