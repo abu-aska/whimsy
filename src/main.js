@@ -285,6 +285,16 @@ $('random').addEventListener('click', () => surpriseGarden());
 $('clear').addEventListener('click', clearGarden);
 $('time').addEventListener('click', cycleSpeed);
 $('share').addEventListener('click', share);
+// Inside someone else's frame our URL isn't the one the visitor sees, so a
+// copied link would lead nowhere useful.
+const embedded = (() => {
+  try {
+    return window.self !== window.top;
+  } catch {
+    return true;
+  }
+})();
+if (embedded) $('share').hidden = true;
 
 window.addEventListener('keydown', (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -294,7 +304,7 @@ window.addEventListener('keydown', (e) => {
   else if (e.key === 'r') surpriseGarden();
   else if (e.key === 'c') clearGarden();
   else if (e.key === 't') cycleSpeed();
-  else if (e.key === 's') share();
+  else if (e.key === 's' && !embedded) share();
 });
 
 window.addEventListener('resize', resize);
